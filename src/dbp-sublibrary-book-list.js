@@ -6,7 +6,7 @@ import * as commonUtils from '@dbp-toolkit/common/utils';
 import * as commonStyles from '@dbp-toolkit/common/styles';
 import {DataTableView} from './data-table-view/data-table-view.js';
 import {MiniSpinner} from '@dbp-toolkit/common';
-import select2 from 'select2';
+import select2 from 'select2/dist/js/select2.js';
 import select2LangDe from './i18n/de/select2';
 import select2LangEn from './i18n/en/select2';
 import select2CSSPath from 'select2/dist/css/select2.min.css';
@@ -361,7 +361,7 @@ class LibraryBookList extends ScopedElementsMixin(LibraryElement) {
                 that.$('#location-identifier-select-dropdown .select2-search__field').blur(() => {
                     // the delay is a workaround to prevent troubles
                     setTimeout(() => {
-                        that.$locationIdentifierSelect.select2('close');
+                        that.$locationIdentifierSelect?.select2('close');
                     }, 250);
                 });
                 //
@@ -406,7 +406,7 @@ class LibraryBookList extends ScopedElementsMixin(LibraryElement) {
                 that.$('#inventory-year-select-dropdown .select2-search__field').blur(() => {
                     // the delay is a workaround to prevent troubles
                     setTimeout(() => {
-                        that.$inventoryYearSelect.select2('close');
+                        that.$inventoryYearSelect?.select2('close');
                     }, 250);
                 });
                 //
