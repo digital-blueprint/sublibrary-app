@@ -102,7 +102,7 @@
         "button-refresh-title": "Load loans from {{personName}} again",
         "contact-subject": "Loaning of: {{bookName}}",
         "contact-title": "Contact {{personName}} via email",
-        "contact-value": "EMail",
+        "contact-value": "Compose email",
         "end-date": "Return date",
         "error-load-loans-summary": "Error on loading loans",
         "error-renew-loan-date-in-past": "End time may not be in the past!",
