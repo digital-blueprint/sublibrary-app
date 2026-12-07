@@ -111,7 +111,7 @@ class LibraryShelving extends ScopedElementsMixin(LibraryElement) {
                 error: (jqXHR, textStatus, errorThrown) => {
                     that.handleXhrError(jqXHR, textStatus, errorThrown);
                 },
-                complete: function () {
+                complete: function (jqXHR, textStatus, errorThrown) {
                     that._('#send').stop();
                 },
             });
