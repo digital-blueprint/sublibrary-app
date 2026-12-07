@@ -202,10 +202,10 @@ class LibraryRenewLoan extends ScopedElementsMixin(LibraryElement) {
                                         loan.endTime,
                                         `<div class="button-col">
                                             <${button} data-id="${loan['@id']}" data-type="renew"
-                                                        value="Ok" name="send" type="is-small"
-                                                        title="${i18n.t(
+                                                        value="${i18n.t(
                                                             'renew-loan.renew-loan',
-                                                        )}" no-spinner-on-click></${button}>
+                                                        )}" name="send" type="is-small"
+                                                        no-spinner-on-click></${button}>
                                             <${button} data-id="${
                                                 loan['@id']
                                             }" data-type="contact" data-book-name="${escapeHtml(loan.object.name)}"
@@ -268,7 +268,7 @@ class LibraryRenewLoan extends ScopedElementsMixin(LibraryElement) {
                 }
                 */
 
-                // we need to update the book list because of the localization of the "Contact" button
+                // Reload the loan list to update the localized button labels.
                 if (this.person !== null) {
                     this.loadTable();
                 }

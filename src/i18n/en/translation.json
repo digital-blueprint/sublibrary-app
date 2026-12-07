@@ -112,7 +112,7 @@
         "loans": "Loans",
         "mini-spinner-text": "Loading loans...",
         "no-loans": "No existing loans were found!",
-        "renew-loan": "Renew loan"
+        "renew-loan": "Renew"
     },
     "return-book": {
         "borrower": "Borrower",

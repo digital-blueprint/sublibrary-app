@@ -112,7 +112,7 @@
         "loans": "Entlehnungen",
         "mini-spinner-text": "Entlehnungen werden geladen...",
         "no-loans": "Es wurden keine bestehenden Entlehnungen gefunden!",
-        "renew-loan": "Entlehnung verlängern"
+        "renew-loan": "Verlängern"
     },
     "return-book": {
         "borrower": "Entlehner",
