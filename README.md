@@ -29,13 +29,13 @@ git submodule update --init
 # install dependencies
 npm install
 
-# constantly build dist/bundle.js and run a local web-server on port 8001
-npm run watch-local
+# constantly build build/watch/ and run a local web-server on port 8001
+npm run watch
 
-# constantly build dist/bundle.js and run a local web-server on port 8001 using a custom assets directory assets_custom/
+# constantly build build/watch-custom/ using custom assets from assets_custom/
 npm run watch-custom
 
-# run tests
+# build into build/test/ and run tests
 npm test
 ```
 
@@ -49,7 +49,7 @@ By default, the application is built using the assets in `assets/`. However, cus
 
 <https://dbp-dev.tugraz.at/apps/library>
 
-Run `npm run watch-dev` to build the `dist/bundle.js` constantly and upload the `dist` folder to the server.
+Run `APP_ENV=development npm run build` and upload the `dist` folder to the server.
 
 ## Roll back a release
 

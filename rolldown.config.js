@@ -19,6 +19,9 @@ const pkg = require('./package.json');
 const appEnv = typeof process.env.APP_ENV !== 'undefined' ? process.env.APP_ENV : 'local';
 const watch = process.env.ROLLUP_WATCH === 'true';
 const buildFull = (!watch && appEnv !== 'test') || process.env.FORCE_FULL !== undefined;
+const watchEnv = appEnv === 'local' ? '' : appEnv === 'localCustom' ? '-custom' : `-${appEnv}`;
+const buildSubdir = appEnv === 'test' ? 'test' : `watch${watchEnv}`;
+const distDir = watch || appEnv === 'test' ? `build/${buildSubdir}` : 'dist';
 let transform = buildFull;
 let checkLicenses = buildFull;
 let treeshake = buildFull;
@@ -94,6 +97,10 @@ if (devConfig != undefined && appEnv in devConfig) {
     process.exit(1);
 }
 
+if (watch) {
+    config.basePath = `/${buildSubdir}/`;
+}
+
 function getOrigin(url) {
     if (url) return new URL(url).origin;
     return '';
@@ -138,7 +145,7 @@ export default (async () => {
                       ]
                 : globSync('test/**/*.js'),
         output: {
-            dir: 'dist',
+            dir: distDir,
             entryFileNames: '[name].js',
             chunkFileNames: 'shared/[name].[hash].js',
             format: 'esm',
@@ -233,88 +240,92 @@ Dependencies:
                     },
                 }),
             whitelabel &&
-                (await assetPlugin(pkg.name, 'dist', {
+                (await assetPlugin(pkg.name, distDir, {
                     copyTargets: [
-                        {src: 'assets/silent-check-sso.html', dest: 'dist'},
-                        {src: 'assets/htaccess-shared', dest: 'dist/shared/', rename: '.htaccess'},
-                        {src: 'assets/*.css', dest: 'dist/' + (await getDistPath(pkg.name))},
-                        {src: 'assets/*.svg', dest: 'dist/' + (await getDistPath(pkg.name))},
+                        {src: 'assets/silent-check-sso.html', dest: distDir},
+                        {
+                            src: 'assets/htaccess-shared',
+                            dest: distDir + '/shared/',
+                            rename: '.htaccess',
+                        },
+                        {src: 'assets/*.css', dest: distDir + '/' + privatePath},
+                        {src: 'assets/*.svg', dest: distDir + '/' + privatePath},
                         {
                             src: 'assets/icon/*',
-                            dest: 'dist/' + (await getDistPath(pkg.name, 'icon')),
+                            dest: distDir + '/' + (await getDistPath(pkg.name, 'icon')),
                         },
                         {
                             src: 'assets/site.webmanifest',
-                            dest: 'dist',
+                            dest: distDir,
                             rename: pkg.internalName + '.webmanifest',
                         },
-                        {src: 'assets/*.metadata.json', dest: 'dist'},
+                        {src: 'assets/*.metadata.json', dest: distDir},
                         {
                             src: await getPackagePath('@fontsource/nunito-sans', '.'),
-                            dest: 'dist/' + (await getDistPath(pkg.name, 'fonts')),
+                            dest: distDir + '/' + (await getDistPath(pkg.name, 'fonts')),
                             rename: 'nunito-sans',
                         },
                         {
                             src: await getPackagePath('@dbp-toolkit/common', 'src/spinner.js'),
-                            dest: 'dist/' + (await getDistPath(pkg.name)),
+                            dest: distDir + '/' + privatePath,
                         },
                         {
                             src: await getPackagePath(
                                 '@dbp-toolkit/common',
                                 'misc/browser-check.js',
                             ),
-                            dest: 'dist/' + (await getDistPath(pkg.name)),
+                            dest: distDir + '/' + privatePath,
                         },
                     ],
                 })),
             !whitelabel &&
-                (await assetPlugin(pkg.name, 'dist', {
+                (await assetPlugin(pkg.name, distDir, {
                     copyTargets: [
-                        {src: customAssetsPath + 'silent-check-sso.html', dest: 'dist'},
+                        {src: customAssetsPath + 'silent-check-sso.html', dest: distDir},
                         {
                             src: customAssetsPath + 'htaccess-shared',
-                            dest: 'dist/shared/',
+                            dest: distDir + '/shared/',
                             rename: '.htaccess',
                         },
                         {
                             src: customAssetsPath + '*.css',
-                            dest: 'dist/' + (await getDistPath(pkg.name)),
+                            dest: distDir + '/' + privatePath,
                         },
                         {
                             src: customAssetsPath + '*.svg',
-                            dest: 'dist/' + (await getDistPath(pkg.name)),
+                            dest: distDir + '/' + privatePath,
                         },
                         {
                             src: customAssetsPath + 'icon/*',
-                            dest: 'dist/' + (await getDistPath(pkg.name, 'icon')),
+                            dest: distDir + '/' + (await getDistPath(pkg.name, 'icon')),
                         },
                         {
                             src: customAssetsPath + 'site.webmanifest',
-                            dest: 'dist',
+                            dest: distDir,
                             rename: pkg.internalName + '.webmanifest',
                         },
-                        {src: customAssetsPath + '*.metadata.json', dest: 'dist'},
+                        {src: customAssetsPath + '*.metadata.json', dest: distDir},
                         {
                             src: await getPackagePath('@tugraz/font-source-sans-pro', 'files'),
-                            dest: 'dist/' + (await getDistPath(pkg.name, 'fonts')),
+                            dest: distDir + '/' + (await getDistPath(pkg.name, 'fonts')),
                             rename: 'source-sans-pro',
                         },
                         {
                             src: await getPackagePath('@tugraz/web-components', 'src/spinner.js'),
-                            dest: 'dist/' + (await getDistPath(pkg.name)),
+                            dest: distDir + '/' + privatePath,
                         },
                         {
                             src: await getPackagePath(
                                 '@dbp-toolkit/common',
                                 'misc/browser-check.js',
                             ),
-                            dest: 'dist/' + (await getDistPath(pkg.name)),
+                            dest: distDir + '/' + privatePath,
                         },
                     ],
                 })),
             watch
                 ? serve({
-                      contentBase: '.',
+                      contentBase: 'build',
                       host: '127.0.0.1',
                       port: await getPort('127.0.0.1', [8001, 8004]),
                       historyApiFallback: config.basePath + pkg.internalName + '.html',
@@ -326,7 +337,7 @@ Dependencies:
             watch && {
                 name: 'log-rebuild',
                 writeBundle() {
-                    console.log(`\n[${new Date().toLocaleString()}] dist rebuilt\n`);
+                    console.log(`\n[${new Date().toLocaleString()}] ${distDir} rebuilt\n`);
                 },
             },
         ],
