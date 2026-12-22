@@ -15,6 +15,10 @@ import {classMap} from 'lit/directives/class-map.js';
 import {LibrarySelect} from './library-select.js';
 import {extractEarliestPossibleYearFromPublicationDate} from './utils.js';
 
+const initializeSelect2 = /** @type {(root: Window, jquery: JQueryStatic) => JQueryStatic} */ (
+    /** @type {unknown} */ (select2)
+);
+
 class LibraryBookList extends ScopedElementsMixin(LibraryElement) {
     constructor() {
         super();
@@ -42,7 +46,7 @@ class LibraryBookList extends ScopedElementsMixin(LibraryElement) {
         now.setDate(now.getDate() - 1);
         this.analyticsUpdateDate = now.toLocaleDateString(this.lang);
 
-        select2(window, $);
+        initializeSelect2(window, $);
     }
 
     static get scopedElements() {
@@ -361,7 +365,7 @@ class LibraryBookList extends ScopedElementsMixin(LibraryElement) {
                 that.$('#location-identifier-select-dropdown .select2-search__field').blur(() => {
                     // the delay is a workaround to prevent troubles
                     setTimeout(() => {
-                        that.$locationIdentifierSelect.select2('close');
+                        that.$locationIdentifierSelect?.select2('close');
                     }, 250);
                 });
                 //
@@ -406,7 +410,7 @@ class LibraryBookList extends ScopedElementsMixin(LibraryElement) {
                 that.$('#inventory-year-select-dropdown .select2-search__field').blur(() => {
                     // the delay is a workaround to prevent troubles
                     setTimeout(() => {
-                        that.$inventoryYearSelect.select2('close');
+                        that.$inventoryYearSelect?.select2('close');
                     }, 250);
                 });
                 //

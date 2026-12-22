@@ -105,7 +105,7 @@ class LibraryReturnBook extends ScopedElementsMixin(LibraryElement) {
                 error: (jqXHR, textStatus, errorThrown) => {
                     that.handleXhrError(jqXHR, textStatus, errorThrown);
                 },
-                complete: function (jqXHR, textStatus, errorThrown) {
+                complete: function () {
                     that._('#send').stop();
                     that.updateSubmitButtonDisabled();
                 },
