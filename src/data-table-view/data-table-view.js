@@ -157,6 +157,10 @@ export class DataTableView extends AdapterLitElement {
             }
         }
 
+        // Skip hidden sort columns, but keep columns collapsed by Responsive on narrow screens.
+        const exportOptions = {
+            columns: (index) => this.getTable().column(index).visible(),
+        };
         const options = /** @type {DataTableSettings} */ ({
             destroy: true,
             autoWidth: true,
@@ -169,6 +173,7 @@ export class DataTableView extends AdapterLitElement {
             buttons: [
                 {
                     extend: 'excelHtml5',
+                    exportOptions,
                     text: i18n.t('data-table-view.export-excel'),
                     title: this.exportName,
                     filename: this.exportName,
@@ -176,6 +181,7 @@ export class DataTableView extends AdapterLitElement {
                 },
                 {
                     extend: 'csvHtml5',
+                    exportOptions,
                     text: i18n.t('data-table-view.export-csv'),
                     title: this.exportName,
                     filename: this.exportName,
